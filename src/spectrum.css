@@ -1,0 +1,15 @@
+.spectra summary {list-style:none;display:flex;align-items:center;gap:8px;padding:16px 18px;cursor:pointer;font-size:14px;font-weight:600;color:var(--text)}
+.spectra summary::-webkit-details-marker{display:none}
+.spectra summary svg:first-child{color:var(--accent)}
+.spectra summary svg:last-child{margin-left:auto}
+.spectra:not([open]) summary svg:last-child{transform:rotate(-90deg)}
+.spectra>.warning,.spectra>.info{margin:0 18px 12px}
+.spectrum-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));padding:2px 18px 10px;gap:24px}
+.spectra .actions{padding:0 18px 16px}
+.spectrum-body .spread{font-size:13px;gap:6px;flex-wrap:wrap}
+.spectrum-body select{width:auto;max-width:100%;font-size:12px}
+.spectrum-body b{color:var(--text);font-weight:500}
+.thermo-row {border-bottom:1px solid var(--line);padding:10px 0}
+.thermo-row:last-child {border:0;color:var(--accent)}
+.irplot svg {width:100%;height:155px;display:block;margin-top:16px;cursor:crosshair}
+.irplot label {margin:12px 0}

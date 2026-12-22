@@ -1,0 +1,141 @@
+.mol-view {
+  --mol-line: #a5bae61b;
+  --mol-surface: #171b24e0;
+  --mol-shade: #030714a8;
+  --mol-accent: #5de0b8;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--muted, #a5afc2);
+  background:
+    radial-gradient(circle at center, var(--mol-line) .82px, transparent 1px) center / 17px 17px,
+    radial-gradient(ellipse at 48% 46%, #739af00e, transparent 78%),
+    var(--panel, #151821);
+}
+.mol-view.mol-light {
+  --mol-line: #53688426;
+  --mol-surface: #ffffffea;
+  --mol-shade: #32476e35;
+  --mol-accent: #007966;
+}
+.mol-view.mol-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: 100dvh;
+}
+.mol-view:is(.mol-expanded,:fullscreen) .mol-tools {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  right: max(12px, env(safe-area-inset-right));
+}
+.mol-measure {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: var(--mol-surface);
+  border: 1px solid var(--line, var(--mol-line));
+  color: var(--text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  max-width: calc(100% - 20px);
+  pointer-events: none;
+  user-select: none;
+}
+.mol-measure b { margin-left: 8px; color: var(--mol-accent); white-space: nowrap; }
+.mol-measure button {
+  pointer-events: auto;
+  margin: -3px -5px -3px 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+.mol-measure button:hover { background: var(--mol-line); }
+.mol-scale {
+  position: absolute;
+  bottom: 15px;
+  left: 63px;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-size: 11px;
+  text-shadow: 0 0 4px var(--panel);
+  pointer-events: none;
+}
+.mol-scale i {
+  display: block;
+  height: 5px;
+  border: 1px solid currentColor;
+  border-top: 0;
+}
+.mol-view canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  filter: drop-shadow(1px 7px 7px var(--mol-shade));
+  user-select: none;
+}
+.mol-view canvas:active { cursor: grabbing; }
+.mol-view canvas[tabindex="-1"] { pointer-events: none; }
+.mol-view canvas:focus-visible { outline: 1px solid var(--mol-accent); outline-offset: -2px; }
+.mol-axes {
+  position: absolute;
+  bottom: 3px;
+  left: 5px;
+  width: 55px;
+  height: 55px;
+  font: 600 10px Consolas, monospace;
+  pointer-events: none;
+}
+.mol-tools {
+  display: flex;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 2px;
+  gap: 1px;
+  border-radius: 8px;
+  border: 1px solid var(--line, var(--mol-line));
+  background: var(--mol-surface);
+  box-shadow: 0 2px 6px #0a0e1a0c;
+}
+.mol-tools button {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 26px;
+  border: 0;
+  border-radius: 5px;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+}
+.mol-tools button:hover { color: var(--text); background: var(--mol-line); }
+.mol-tools button[aria-pressed=true] { color: var(--mol-accent); background: #44c9a114; }
+.mol-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  position: absolute;
+  inset: 0;
+  gap: 10px;
+  font-size: 12px;
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  .mol-tools button { width: 35px; height: 35px; }
+  .mol-measure button { width: 32px; height: 32px; }
+  .mol-tools { bottom: 8px; right: 8px; }
+}

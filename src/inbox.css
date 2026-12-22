@@ -1,0 +1,74 @@
+.hub-inbox {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.hub-inbox .hi-toggle,
+.hub-inbox .hi-help,
+.hub-inbox .hi-preview,
+.hub-inbox .hi-meta,
+.hub-inbox .hi-actions,
+.hub-inbox .hi-actions a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.hub-inbox .hi-toggle {
+  width: 100%;
+  font-weight: 600;
+  padding: 7px 0;
+  justify-content: flex-start;
+}
+.hub-inbox .hi-toggle span,
+.hub-inbox .hi-meta,
+.hub-inbox .hi-help,
+.hub-inbox .hi-empty {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.hub-inbox .hi-toggle span, .hub-inbox .hi-complete { margin-left: auto; }
+.hub-inbox .hi-toggle .hi-pending, .hub-inbox .hi-pending { color: var(--accent); }
+.hub-inbox .hi-toggle[aria-expanded=true] svg:last-child,
+.hub-inbox .hi-preview[aria-expanded=true] svg { transform: rotate(180deg); }
+.hub-inbox .hi-help, .hub-inbox .hi-meta { justify-content: space-between; }
+.hub-inbox .hi-help { overflow-wrap: anywhere; }
+.hub-inbox .hi-empty, .hub-inbox .hi-error { padding: 9px 0; }
+.hub-inbox .hi-error { color: var(--danger); overflow-wrap: anywhere; }
+.hub-inbox ul {
+  margin: 6px 0 0;
+  padding: 0 3px;
+  list-style: none;
+  overflow-y: auto;
+  max-height: min(360px, 48vh);
+}
+.hub-inbox li { border-top: 1px solid var(--line); padding: 12px 0; }
+.hub-inbox .hi-meta, .hub-inbox .hi-actions { flex-wrap: wrap; }
+.hub-inbox .hi-meta { font-variant-numeric: tabular-nums; }
+.hub-inbox .hi-preview { width: 100%; justify-content: space-between; padding: 9px 0; }
+.hub-inbox .hi-preview span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hub-inbox pre {
+  margin: 0 0 10px;
+  padding: 10px;
+  overflow: auto;
+  max-height: 200px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 7px;
+  background: var(--bg);
+  line-height: 1.55;
+  font-size: 12px;
+}
+.hub-inbox .hi-actions a {
+  font-size: 12px;
+  color: var(--accent);
+  gap: 1px;
+  text-decoration: none;
+  padding: 7px 0;
+}
+.hub-inbox .hi-actions a:hover, .hub-inbox .hi-actions a:focus-visible { text-decoration: underline; }
+@media(max-width:480px) {
+  .hub-inbox .hi-actions { gap: 5px 9px; }
+  .hub-inbox .hi-preview, .hub-inbox .hi-toggle { min-height: 40px; }
+  .hub-inbox .hi-actions a { min-height: 36px; }
+}
